@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tabs -->
+    <string name="tab_overview">نظرة عامة</string>
+    <string name="tab_tracks">المسارات</string>
+    <string name="tab_attachments">المرفقات</string>
+    <string name="tab_chapters">الفصول</string>
+
+    <!-- Actions -->
+    <string name="action_open_file">فتح ملف</string>
+    <string name="action_save_copy">حفظ نسخة</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_copy">نسخ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_apply">تطبيق</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_discard">تجاهل</string>
+    <string name="action_extract">استخراج</string>
+    <string name="action_reorder">اسحب لإعادة الترتيب</string>
+    <string name="action_include">تضمين في النسخة المحفوظة</string>
+    <string name="action_exclude">استبعاد من النسخة المحفوظة</string>
+    <string name="action_toggle_exclude">تبديل الاستبعاد</string>
+    <string name="action_select_all">تحديد الكل</string>
+    <string name="action_invert_selection">عكس التحديد</string>
+    <string name="action_wrap_lines">التفاف الأسطر</string>
+    <string name="action_navigate_up">رجوع</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_reset">إعادة ضبط</string>
+
+    <!-- Status -->
+    <string name="empty_title">لا يوجد ملف مفتوح</string>
+    <string name="modified_badge">معدّل</string>
+    <string name="excluded_badge">مستبعد</string>
+    <string name="loading_media">جارٍ فتح الملف…</string>
+    <string name="copied_to_clipboard">تم النسخ</string>
+    <string name="discard_title">تجاهل التغييرات؟</string>
+    <string name="discard_message">لديك تغييرات غير محفوظة. سيؤدي فتح ملف آخر إلى فقدانها.</string>
+
+    <!-- Overview -->
+    <string name="title_label">العنوان</string>
+    <string name="untitled">بدون عنوان</string>
+    <string name="duration_label">المدة</string>
+    <string name="details_title">التفاصيل التقنية</string>
+
+    <!-- Tracks -->
+    <string name="import_tracks">إضافة مسارات</string>
+    <string name="no_tracks">لا توجد مسارات في هذا الملف.</string>
+    <string name="edit_track">تعديل المسار %1$d</string>
+    <string name="track_name_label">الاسم</string>
+    <string name="track_lang_label">اللغة</string>
+    <string name="language_hint">الرمز أو الاسم، مثل: ara، ar، ar-SA، العربية</string>
+    <string name="invalid_language">لغة غير معروفة. أدخل رمزاً (ara، ar) أو اسماً (العربية).</string>
+    <string name="extracting_track_title">جارٍ استخراج المسار…</string>
+    <string name="track_extracted">تم استخراج المسار</string>
+    <string name="extract_track_cancelled">أُلغي استخراج المسار</string>
+
+    <!-- Track types and properties -->
+    <string name="type_video">فيديو</string>
+    <string name="type_audio">صوت</string>
+    <string name="type_subtitle">ترجمة</string>
+    <string name="type_other">أخرى</string>
+    <string name="flag_default">افتراضي</string>
+    <string name="flag_forced">إجباري</string>
+    <string name="flag_commentary">تعليق صوتي</string>
+    <string name="flag_hearing_impaired">لضعاف السمع</string>
+    <string name="flag_visual_impaired">لضعاف البصر</string>
+    <string name="flag_original">اللغة الأصلية</string>
+    <string name="flag_descriptions">وصف صوتي</string>
+
+    <!-- Attachments -->
+    <string name="add_attachment">إضافة مرفق</string>
+    <string name="no_attachments">لا توجد مرفقات في هذا الملف.</string>
+    <string name="attachment_fallback_name">مرفق %1$d</string>
+    <string name="edit_attachment">تعديل المرفق %1$d</string>
+    <string name="attachment_name_label">اسم الملف</string>
+    <string name="attachment_mime_label">نوع الملف</string>
+    <string name="attachment_desc_label">الوصف</string>
+    <string name="attachment_added">تمت إضافة المرفق</string>
+    <string name="attachment_extracted">تم استخراج المرفق</string>
+
+    <!-- Chapters -->
+    <string name="add_chapter">إضافة فصل</string>
+    <string name="no_chapters">لا توجد فصول في هذا الملف.</string>
+    <string name="chapter_fallback_name">الفصل %1$d</string>
+    <string name="edit_chapter">تعديل الفصل %1$d</string>
+    <string name="new_chapter">فصل جديد</string>
+    <string name="chapter_title_label">العنوان</string>
+    <string name="chapter_start_label">وقت البداية</string>
+    <string name="chapter_end_label">وقت النهاية</string>
+    <string name="time_hint">الصيغة: HH:MM:SS.mmm</string>
+    <string name="invalid_chapter_times">أدخل أوقاتًا صحيحة. يجب ألا تسبق النهاية البداية.</string>
+
+    <!-- Saving -->
+    <string name="saving_title">جارٍ حفظ النسخة…</string>
+    <string name="save_success">تم حفظ النسخة</string>
+    <string name="save_cancelled">أُلغي الحفظ</string>
+
+    <!-- Errors -->
+    <string name="error_open">تعذّر فتح الملف: %1$s</string>
+    <string name="error_edit">تعذّر تطبيق التغيير: %1$s</string>
+    <string name="error_import_tracks">تعذّرت إضافة المسارات: %1$s</string>
+    <string name="error_track_extract">تعذّر استخراج المسار: %1$s</string>
+    <string name="error_attachment_add">تعذّرت إضافة المرفق: %1$s</string>
+    <string name="error_attachment_extract">تعذّر استخراج المرفق: %1$s</string>
+    <string name="error_save">تعذّر حفظ النسخة: %1$s</string>
+    <string name="reason_invalid_data">الملف تالف أو صيغته غير مدعومة</string>
+    <string name="reason_unknown">خطأ غير معروف</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_category_appearance">المظهر</string>
+    <string name="settings_category_display">العرض واللغة</string>
+    <string name="settings_category_editor">المحرر</string>
+    <string name="settings_category_interaction">التفاعل</string>
+    <string name="settings_category_about">حول</string>
+
+    <!-- Theme -->
+    <string name="pref_theme">السمة</string>
+    <string name="theme_mode_system">النظام</string>
+    <string name="theme_mode_light">فاتح</string>
+    <string name="theme_mode_dark">داكن</string>
+    <string name="theme_dynamic">ديناميكي</string>
+    <string name="theme_monochrome">أحادي اللون</string>
+    <string name="pref_pure_black">أسود نقي في الوضع الداكن</string>
+
+    <!-- Display & Language -->
+    <string name="pref_app_language">اللغة</string>
+    <string name="label_system_default">الافتراضي</string>
+    <string name="pref_tablet_mode">وضع الجهاز اللوحي</string>
+    <string name="tablet_mode_auto">تلقائي</string>
+    <string name="tablet_mode_always">دائمًا</string>
+    <string name="tablet_mode_landscape">الأفقي فقط</string>
+    <string name="tablet_mode_never">أبدًا</string>
+
+    <!-- Editor & Interaction -->
+    <string name="pref_default_wrap_details">التفاف سطور التفاصيل التقنية</string>
+    <string name="pref_use_filename_as_track_name">استخدام اسم الملف كاسم للمسار</string>
+    <string name="pref_confirm_discard">التأكيد قبل تجاهل التغييرات</string>
+    <string name="pref_output_suffix">لاحقة اسم الملف</string>
+    <string name="pref_output_suffix_empty">بدون</string>
+    <string name="pref_default_chapter_duration">مدة الفصل الافتراضية</string>
+    <string name="chapter_duration_seconds">%1$d ثانية</string>
+    <string name="chapter_duration_minutes">%1$d دقيقة</string>
+    <string name="pref_haptic_feedback">الاهتزاز اللمسي</string>
+
+    <!-- About & Licenses -->
+    <string name="about_version">الإصدار</string>
+    <string name="about_licenses">المكتبات مفتوحة المصدر</string>
+    <string name="about_repository">GitHub</string>
+    <string name="about_issues">المشكلات</string>
+    <string name="error_open_link">تعذّر فتح الرابط</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="tracks_added">
+        <item quantity="one">Added %1$d track</item>
+        <item quantity="other">Added %1$d tracks</item>
+    </plurals>
+    <plurals name="spec_channels" tools:ignore="MissingTranslation">
+        <item quantity="one">%1$d channel</item>
+        <item quantity="other">%1$d channels</item>
+    </plurals>
+</resources>

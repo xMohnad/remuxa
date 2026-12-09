@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="tracks_added">
+        <item quantity="zero">لم تتم إضافة أي مسار</item>
+        <item quantity="one">تمت إضافة مسار واحد</item>
+        <item quantity="two">تمت إضافة مسارين</item>
+        <item quantity="few">تمت إضافة %1$d مسارات</item>
+        <item quantity="many">تمت إضافة %1$d مسارًا</item>
+        <item quantity="other">تمت إضافة %1$d مسار</item>
+    </plurals>
+</resources>

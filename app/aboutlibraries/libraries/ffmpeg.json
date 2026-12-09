@@ -1,0 +1,16 @@
+{
+  "uniqueId": "org.ffmpeg:ffmpeg",
+  "name": "FFmpeg",
+  "description": "A complete, cross-platform solution to record, convert and stream audio and video.",
+  "website": "https://ffmpeg.org",
+  "developers": [
+    {
+      "name": "FFmpeg Developers",
+      "organisationUrl": "https://ffmpeg.org"
+    }
+  ],
+  "scm": {
+    "url": "https://git.ffmpeg.org/ffmpeg.git"
+  },
+  "licenses": ["LGPL-2.1-or-later"]
+}

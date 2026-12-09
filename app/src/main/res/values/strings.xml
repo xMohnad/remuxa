@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en">
+    <string name="app_name" translatable="false">Remuxa</string>
+
+    <!-- Tabs -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_tracks">Tracks</string>
+    <string name="tab_attachments">Attachments</string>
+    <string name="tab_chapters">Chapters</string>
+
+    <!-- Actions -->
+    <string name="action_open_file">Open file</string>
+    <string name="action_save_copy">Save copy</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_extract">Extract</string>
+    <string name="action_reorder">Drag to reorder</string>
+    <string name="action_include">Include in saved copy</string>
+    <string name="action_exclude">Exclude from saved copy</string>
+    <string name="action_toggle_exclude">Toggle exclusion</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_invert_selection">Invert selection</string>
+    <string name="action_wrap_lines">Wrap lines</string>
+    <string name="action_navigate_up">Back</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_reset">Reset</string>
+
+    <!-- Status -->
+    <string name="empty_title">No file open</string>
+    <string name="modified_badge">Edited</string>
+    <string name="excluded_badge">Excluded</string>
+    <string name="loading_media">Opening file…</string>
+    <string name="copied_to_clipboard">Copied</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">You have unsaved changes. Opening another file will discard them.</string>
+
+    <!-- Overview -->
+    <string name="title_label">Title</string>
+    <string name="untitled">Untitled</string>
+    <string name="duration_label">Duration</string>
+    <string name="details_title">Technical details</string>
+
+    <!-- Tracks -->
+    <string name="import_tracks">Add tracks</string>
+    <string name="no_tracks">This file has no tracks.</string>
+    <string name="track_fallback_name" translatable="false">%1$s %2$d</string>
+    <string name="edit_track">Edit track %1$d</string>
+    <string name="track_name_label">Name</string>
+    <string name="track_lang_label">Language</string>
+    <string name="language_hint">Code or name, e.g. eng, en, en-US, English</string>
+    <string name="language_resolved_hint" translatable="false">→ %1$s</string>
+    <string name="invalid_language">Unrecognized language. Enter a code (eng, en) or name (English).</string>
+    <string name="extracting_track_title">Extracting track…</string>
+    <string name="track_extracted">Track extracted</string>
+    <string name="extract_track_cancelled">Track extraction cancelled</string>
+
+    <!-- Track specs -->
+    <string name="spec_sample_rate" translatable="false">%1$d Hz</string>
+    <string name="spec_bitrate" translatable="false">%1$.1f kbps</string>
+
+    <!-- Track types and properties -->
+    <string name="type_video">Video</string>
+    <string name="type_audio">Audio</string>
+    <string name="type_subtitle">Subtitles</string>
+    <string name="type_other">Other</string>
+    <string name="flag_default">Default</string>
+    <string name="flag_forced">Forced</string>
+    <string name="flag_commentary">Commentary</string>
+    <string name="flag_hearing_impaired">Hearing impaired</string>
+    <string name="flag_visual_impaired">Visually impaired</string>
+    <string name="flag_original">Original language</string>
+    <string name="flag_descriptions">Audio description</string>
+
+    <!-- Attachments -->
+    <string name="add_attachment">Add attachment</string>
+    <string name="no_attachments">This file has no attachments.</string>
+    <string name="attachment_fallback_name">Attachment %1$d</string>
+    <string name="edit_attachment">Edit attachment %1$d</string>
+    <string name="attachment_name_label">File name</string>
+    <string name="attachment_mime_label">File type</string>
+    <string name="attachment_desc_label">Description</string>
+    <string name="attachment_added">Attachment added</string>
+    <string name="attachment_extracted">Attachment extracted</string>
+
+    <!-- Chapters -->
+    <string name="add_chapter">Add chapter</string>
+    <string name="no_chapters">This file has no chapters.</string>
+    <string name="chapter_fallback_name">Chapter %1$d</string>
+    <string name="edit_chapter">Edit chapter %1$d</string>
+    <string name="new_chapter">New chapter</string>
+    <string name="chapter_title_label">Title</string>
+    <string name="chapter_start_label">Start time</string>
+    <string name="chapter_end_label">End time</string>
+    <string name="time_hint">Format: HH:MM:SS.mmm</string>
+    <string name="invalid_chapter_times">Enter valid times. The end can\'t be before the start.</string>
+
+    <!-- Saving -->
+    <string name="saving_title">Saving copy…</string>
+    <string name="save_success">Copy saved</string>
+    <string name="save_cancelled">Saving cancelled</string>
+
+    <!-- Errors -->
+    <string name="error_open">Couldn\'t open the file: %1$s</string>
+    <string name="error_edit">Couldn\'t apply the change: %1$s</string>
+    <string name="error_import_tracks">Couldn\'t add the tracks: %1$s</string>
+    <string name="error_track_extract">Couldn\'t extract the track: %1$s</string>
+    <string name="error_attachment_add">Couldn\'t add the attachment: %1$s</string>
+    <string name="error_attachment_extract">Couldn\'t extract the attachment: %1$s</string>
+    <string name="error_save">Couldn\'t save the copy: %1$s</string>
+    <string name="reason_invalid_data">the file is damaged or its format isn\'t supported</string>
+    <string name="reason_unknown">unknown error</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_category_appearance">Appearance</string>
+    <string name="settings_category_display">Display &amp; language</string>
+    <string name="settings_category_editor">Editor</string>
+    <string name="settings_category_interaction">Interaction</string>
+    <string name="settings_category_about">About</string>
+
+    <!-- Theme -->
+    <string name="pref_theme">Theme</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="theme_catppuccin" translatable="false">Catppuccin</string>
+    <string name="theme_dynamic">Dynamic</string>
+    <string name="theme_monochrome">Monochrome</string>
+    <string name="theme_nord" translatable="false">Nord</string>
+    <string name="theme_remuxa" translatable="false">Remuxa</string>
+    <string name="theme_tokyo_night" translatable="false">Tokyo Night</string>
+    <string name="pref_pure_black">Pure black dark mode</string>
+
+    <!-- Display & Language -->
+    <string name="pref_app_language">Language</string>
+    <string name="label_system_default">Default</string>
+    <string name="pref_tablet_mode">Tablet mode</string>
+    <string name="tablet_mode_auto">Automatic</string>
+    <string name="tablet_mode_always">Always</string>
+    <string name="tablet_mode_landscape">Landscape only</string>
+    <string name="tablet_mode_never">Never</string>
+
+    <!-- Editor & Interaction -->
+    <string name="pref_default_wrap_details">Wrap technical details</string>
+    <string name="pref_use_filename_as_track_name">Use filename as track name</string>
+    <string name="pref_confirm_discard">Confirm discarding changes</string>
+    <string name="pref_output_suffix">Output filename suffix</string>
+    <string name="pref_output_suffix_empty">None</string>
+    <string name="pref_output_suffix_example" translatable="false">_remuxed → movie_remuxed.mkv</string>
+    <string name="pref_default_chapter_duration">Default chapter duration</string>
+    <string name="chapter_duration_seconds">%1$d sec</string>
+    <string name="chapter_duration_minutes">%1$d min</string>
+    <string name="pref_haptic_feedback">Haptic feedback</string>
+
+    <!-- About & Licenses -->
+    <string name="about_version">Version</string>
+    <string name="about_licenses">Open source libraries</string>
+    <string name="about_repository">GitHub</string>
+    <string name="about_issues">Issues</string>
+    <string name="error_open_link">Couldn\'t open link</string>
+</resources>

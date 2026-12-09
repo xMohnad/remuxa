@@ -1,0 +1,21 @@
+# Build files
+.gradle
+.kotlin
+.cxx
+build
+/app/src/main/cpp/third_party
+
+# IDE files
+*.iml
+.idea/*
+!.idea/icon.svg
+/captures
+
+# Configuration files
+keystore.properties
+local.properties
+
+# macOS specific files
+.DS_Store
+
+*.mkv
