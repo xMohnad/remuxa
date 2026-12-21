@@ -13,6 +13,10 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+### Added
+
+- Enable right-to-left (RTL) layout support ([xMohnad](https://github.com/xMohnad)) ([#7](https://github.com/xMohnad/remuxa/pull/7))
+
 ## [v0.0.1] - 2026-12-21
 
 ### Added

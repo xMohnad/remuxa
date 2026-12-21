@@ -8,14 +8,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.remuxa.R
 import me.saket.swipe.SwipeAction
@@ -43,31 +46,49 @@ fun <K> SwipeableMediaCard(
     badges: @Composable () -> Unit = {},
 ) {
     val haptic = LocalHapticFeedback.current
+    val layoutDirection = LocalLayoutDirection.current
+    val isRtl = layoutDirection == LayoutDirection.Rtl
+    val physicalStartAction = if (isRtl) endAction else startAction
+    val physicalEndAction = if (isRtl) startAction else endAction
 
-    SwipeableActionsBox(
-        modifier = modifier.clip(CardDefaults.elevatedShape),
-        startActions = if (isSwipeEnabled && startAction != null) listOf(startAction) else emptyList(),
-        endActions = if (isSwipeEnabled && endAction != null) listOf(endAction) else emptyList(),
-        swipeThreshold = SWIPE_ACTION_THRESHOLD,
-        backgroundUntilSwipeThreshold = MaterialTheme.colorScheme.surfaceContainerHighest,
-    ) {
-        MediaItemCard(
-            icon = icon,
-            title = title,
-            subtitle = subtitle,
-            subtitleMaxLines = subtitleMaxLines,
-            monospaceSubtitle = monospaceSubtitle,
-            isExcluded = isExcluded,
-            isSelected = itemKey in selection,
-            elevation = elevation,
-            onClick = { if (selection.isActive) selection.toggle(itemKey) },
-            onLongClick = {
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                selection.selectRange(itemKey)
+    // me.saket.swipe computes physical coordinates in ActionIconBox and places them
+    // with placeRelative(), which mirrors icons off-screen in RTL.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        SwipeableActionsBox(
+            modifier = modifier.clip(CardDefaults.elevatedShape),
+            startActions = if (isSwipeEnabled && physicalStartAction != null) {
+                listOf(physicalStartAction)
+            } else {
+                emptyList()
             },
-            trailing = trailing,
-            badges = badges,
-        )
+            endActions = if (isSwipeEnabled && physicalEndAction != null) {
+                listOf(physicalEndAction)
+            } else {
+                emptyList()
+            },
+            swipeThreshold = SWIPE_ACTION_THRESHOLD,
+            backgroundUntilSwipeThreshold = MaterialTheme.colorScheme.surfaceContainerHighest,
+        ) {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                MediaItemCard(
+                    icon = icon,
+                    title = title,
+                    subtitle = subtitle,
+                    subtitleMaxLines = subtitleMaxLines,
+                    monospaceSubtitle = monospaceSubtitle,
+                    isExcluded = isExcluded,
+                    isSelected = itemKey in selection,
+                    elevation = elevation,
+                    onClick = { if (selection.isActive) selection.toggle(itemKey) },
+                    onLongClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        selection.selectRange(itemKey)
+                    },
+                    trailing = trailing,
+                    badges = badges,
+                )
+            }
+        }
     }
 }
 
@@ -78,19 +99,24 @@ fun cardSwipeAction(
     background: Color,
     isUndo: Boolean = false,
     onSwipe: () -> Unit,
-): SwipeAction = SwipeAction(
-    icon = {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = contentDescription,
-            tint = contentColorFor(background),
-            modifier = Modifier.padding(16.dp),
-        )
-    },
-    background = background,
-    isUndo = isUndo,
-    onSwipe = onSwipe,
-)
+): SwipeAction {
+    val layoutDirection = LocalLayoutDirection.current
+    return SwipeAction(
+        icon = {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = contentDescription,
+                    tint = contentColorFor(background),
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
+        },
+        background = background,
+        isUndo = isUndo,
+        onSwipe = onSwipe,
+    )
+}
 
 @Composable
 fun excludeSwipeAction(

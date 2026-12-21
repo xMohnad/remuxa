@@ -407,7 +407,9 @@ fun ProgressDialog(title: String, progress: WriteProgress, onCancel: () -> Unit)
                             text =
                             "${formatTimecode(progress.doneUs / 1000L, includeMillis = false)} / " +
                                 formatTimecode(progress.totalUs / 1000L, includeMillis = false),
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                textDirection = TextDirection.Ltr,
+                            ),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
