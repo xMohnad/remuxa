@@ -17,6 +17,10 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 - Enable right-to-left (RTL) layout support ([xMohnad](https://github.com/xMohnad)) ([#7](https://github.com/xMohnad/remuxa/pull/7))
 
+### Fixed
+
+- Fix memory corruption after importing tracks or adding attachments ([xMohnad](https://github.com/xMohnad))
+
 ## [v0.0.1] - 2026-12-21
 
 ### Added

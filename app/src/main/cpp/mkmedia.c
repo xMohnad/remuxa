@@ -44,6 +44,7 @@ typedef struct PacketNode {
 typedef struct {
   AVFormatContext *format_ctx;
   FdIo *io;
+  unsigned stream_count;   /* immutable count of streams owned by this source (sizes arrays below) */
   int *stream_map;         /* source stream index -> Media stream index, -1 if unused */
   int64_t *last_in_dts;    /* last normalized DTS per source stream index */
   int64_t *next_in_dts_us; /* predicted next DTS in AV_TIME_BASE_Q per source stream index */
@@ -450,6 +451,7 @@ static int source_open(MediaSource *source, int fd, const char *display_name) {
     goto fail;
 
   unsigned stream_count = source->format_ctx->nb_streams;
+  source->stream_count = stream_count;
   source->stream_map = malloc((stream_count + 1) * sizeof(int));
   source->last_in_dts = malloc((stream_count + 1) * sizeof(int64_t));
   source->next_in_dts_us = malloc((stream_count + 1) * sizeof(int64_t));
@@ -1090,7 +1092,7 @@ static int reset_sources(Media *media) {
     MediaSource *source = &media->sources[i];
     source_clear_queue(source);
     source->is_eof = false;
-    for (unsigned s = 0; s <= source->format_ctx->nb_streams; s++) {
+    for (unsigned s = 0; s < source->stream_count; s++) {
       source->last_in_dts[s] = AV_NOPTS_VALUE;
       source->next_in_dts_us[s] = AV_NOPTS_VALUE;
     }
@@ -1160,7 +1162,7 @@ static int create_output_streams(MediaWriter *writer) {
 }
 
 static bool source_has_output_stream(const MediaWriter *writer, const MediaSource *source) {
-  for (unsigned i = 0; i < source->format_ctx->nb_streams; i++) {
+  for (unsigned i = 0; i < source->stream_count; i++) {
     int stream_index = source->stream_map[i];
     if (stream_index >= 0 && writer->output_stream_map[stream_index] >= 0)
       return true;
@@ -1179,22 +1181,24 @@ static int source_enqueue_packet(const MediaWriter *writer, MediaSource *source)
 
   int status;
   while ((status = av_read_frame(source->format_ctx, packet)) >= 0) {
-    int stream_index = source->stream_map[packet->stream_index];
-    if (stream_index >= 0 && writer->output_stream_map[stream_index] >= 0) {
-      PacketNode *node = malloc(sizeof(*node));
-      if (!node) {
-        av_packet_free(&packet);
-        return AVERROR(ENOMEM);
+    if (packet->stream_index >= 0 && (unsigned)packet->stream_index < source->stream_count) {
+      int stream_index = source->stream_map[packet->stream_index];
+      if (stream_index >= 0 && writer->output_stream_map[stream_index] >= 0) {
+        PacketNode *node = malloc(sizeof(*node));
+        if (!node) {
+          av_packet_free(&packet);
+          return AVERROR(ENOMEM);
+        }
+        node->packet = packet;
+        node->next = NULL;
+        if (source->queue_tail)
+          source->queue_tail->next = node;
+        else
+          source->queue_head = node;
+        source->queue_tail = node;
+        source->queue_count++;
+        return 1;
       }
-      node->packet = packet;
-      node->next = NULL;
-      if (source->queue_tail)
-        source->queue_tail->next = node;
-      else
-        source->queue_head = node;
-      source->queue_tail = node;
-      source->queue_count++;
-      return 1;
     }
     av_packet_unref(packet);
   }
