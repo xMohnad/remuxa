@@ -25,6 +25,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -216,7 +217,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         return try {
             contentResolver.withFileDescriptor(uri, "w", block)
         } catch (error: Exception) {
-            contentResolver.deleteDocumentQuietly(uri)
+            withContext(Dispatchers.IO + NonCancellable) {
+                contentResolver.deleteDocumentQuietly(uri)
+            }
             throw error
         }
     }
