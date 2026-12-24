@@ -73,6 +73,8 @@ struct Media {
 };
 
 static int grow_array(void **ptr, size_t count, size_t element_size) {
+  if (element_size > 0 && count > SIZE_MAX / element_size)
+    return AVERROR(ENOMEM);
   void *resized = realloc(*ptr, count * element_size);
   if (!resized)
     return AVERROR(ENOMEM);
