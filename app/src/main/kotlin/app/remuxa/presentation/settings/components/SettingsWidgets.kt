@@ -135,13 +135,15 @@ fun SettingsValueRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     isEnabled: Boolean = true,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)? = null,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(enabled = isEnabled, onClick = onClick)
+            .then(
+                if (onClick != null) Modifier.clickable(enabled = isEnabled, onClick = onClick) else Modifier,
+            )
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),

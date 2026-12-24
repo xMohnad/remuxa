@@ -1,6 +1,5 @@
 package app.remuxa.presentation.about
 
-import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -94,7 +92,6 @@ fun AboutScreen(
                             icon = R.drawable.ic_info,
                             title = stringResource(R.string.about_version),
                             subtitle = versionSummary,
-                            onClick = {},
                         )
                         SettingsDivider()
                         SettingsNavigationRow(
