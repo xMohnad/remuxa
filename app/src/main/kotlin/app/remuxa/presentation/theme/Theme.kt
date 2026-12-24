@@ -120,6 +120,5 @@ internal fun resolveColorScheme(
     return scheme.getColorScheme(
         isDark = isDark,
         isAmoled = isAmoled,
-        overrideDarkSurfaceContainers = isAmoled,
     )
 }

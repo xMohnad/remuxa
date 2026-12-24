@@ -16,23 +16,16 @@ internal abstract class BaseColorScheme {
     fun getColorScheme(
         isDark: Boolean,
         isAmoled: Boolean,
-        overrideDarkSurfaceContainers: Boolean,
     ): ColorScheme {
         if (!isDark) return lightScheme
 
         if (!isAmoled) return darkScheme
 
-        val amoledScheme =
-            darkScheme.copy(
-                background = Color.Black,
-                onBackground = Color.White,
-                surface = Color.Black,
-                onSurface = Color.White,
-            )
-
-        if (!overrideDarkSurfaceContainers) return amoledScheme
-
-        return amoledScheme.copy(
+        return darkScheme.copy(
+            background = Color.Black,
+            onBackground = Color.White,
+            surface = Color.Black,
+            onSurface = Color.White,
             surfaceVariant = surfaceContainer, // Navigation bar background (ThemePrefWidget)
             surfaceContainerLowest = surfaceContainer,
             surfaceContainerLow = surfaceContainer,
