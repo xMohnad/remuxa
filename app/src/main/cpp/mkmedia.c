@@ -935,6 +935,7 @@ static int copy_chapters(const AVFormatContext *input_ctx, AVFormatContext *outp
     dst->start = src->start;
     dst->end = src->end;
     if (av_dict_copy(&dst->metadata, src->metadata, 0) < 0) {
+      av_dict_free(&dst->metadata);
       av_free(dst);
       return AVERROR(ENOMEM);
     }
