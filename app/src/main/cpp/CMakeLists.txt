@@ -71,7 +71,6 @@ set(FF_PREFIX "${FF_DIR}/install")
 set(FF_LIBS
     "${FF_PREFIX}/lib/libavformat.a"
     "${FF_PREFIX}/lib/libavcodec.a"
-    "${FF_PREFIX}/lib/libswresample.a"
     "${FF_PREFIX}/lib/libavutil.a")
 
 find_program(MAKE_PROGRAM NAMES gmake make REQUIRED)
@@ -120,7 +119,7 @@ ExternalProject_Add(ffmpeg
       --enable-avutil
       --enable-avcodec
       --enable-avformat
-      --enable-swresample
+      --disable-swresample
       --enable-zlib
       --disable-everything
       --enable-protocol=${FF_PROTOCOLS_ARG}
