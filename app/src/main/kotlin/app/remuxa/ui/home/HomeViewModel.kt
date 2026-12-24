@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -49,6 +50,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val activeSession: MkMediaSession? get() = _media.value
 
+    private var openJob: Job? = null
+    private var openRequestId = 0L
     private var writeJob: Job? = null
 
     private val appContext: Context get() = getApplication()
@@ -58,17 +61,29 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     fun notifyCopied() = showSnackbar(R.string.copied_to_clipboard)
 
     fun openFile(uri: Uri) {
+        val requestId = ++openRequestId
+        openJob?.cancel()
         _uiState.update { it.copy(isLoading = true) }
-        launchTask(
+        openJob = launchTask(
             failureMessageRes = R.string.error_open,
-            onFailure = { _uiState.update { it.copy(isLoading = false) } },
+            onFailure = {
+                if (openRequestId == requestId) {
+                    openJob = null
+                    _uiState.update { it.copy(isLoading = false) }
+                }
+            },
         ) {
             val displayName = contentResolver.resolveDisplayName(uri, DEFAULT_MEDIA_DISPLAY_NAME)
             val openedSession = contentResolver.withFileDescriptor(uri, "r") { fd ->
                 MkMediaSession.open(fd, displayName)
             }
+            if (!currentCoroutineContext().isActive || openRequestId != requestId) {
+                closeSessionInBackground(openedSession)
+                throw CancellationException("Open superseded")
+            }
             val previousSession = activeSession
             _media.value = openedSession
+            openJob = null
             closeSessionInBackground(previousSession)
             _uiState.value = UiState()
         }
@@ -180,17 +195,15 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         @StringRes failureMessageRes: Int,
         onFailure: () -> Unit = {},
         block: suspend () -> Unit,
-    ) {
-        viewModelScope.launch {
-            try {
-                block()
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                Log.w(LOG_TAG, "Task failed", error)
-                onFailure()
-                showSnackbar(resolveString(failureMessageRes, formatErrorReason(error)))
-            }
+    ): Job = viewModelScope.launch {
+        try {
+            block()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            Log.w(LOG_TAG, "Task failed", error)
+            onFailure()
+            showSnackbar(resolveString(failureMessageRes, formatErrorReason(error)))
         }
     }
 
@@ -199,16 +212,23 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         @StringRes cancelledMessageRes: Int,
         block: suspend (onProgress: (WriteProgress) -> Unit) -> Unit,
     ) {
-        writeJob = currentCoroutineContext()[Job]
+        val currentJob = currentCoroutineContext()[Job]
+        writeJob = currentJob
         _uiState.update { it.copy(progressTitleRes = titleRes, writeProgress = WriteProgress(0L, 0L)) }
         try {
-            block { progress -> _uiState.update { it.copy(writeProgress = progress) } }
+            block { progress ->
+                if (writeJob === currentJob) {
+                    _uiState.update { it.copy(writeProgress = progress) }
+                }
+            }
         } catch (error: CancellationException) {
             showSnackbar(cancelledMessageRes)
             throw error
         } finally {
-            writeJob = null
-            _uiState.update { it.copy(writeProgress = null) }
+            if (writeJob === currentJob) {
+                writeJob = null
+                _uiState.update { it.copy(writeProgress = null) }
+            }
         }
     }
 
