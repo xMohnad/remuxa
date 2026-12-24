@@ -136,7 +136,7 @@ ExternalProject_Add(ffmpeg
 )
 
 # ---- Single shared library: mkmedia core + JNI ----
-add_library(mkmedia SHARED mkmedia.c mkmedia_jni.c)
+add_library(mkmedia SHARED mkmedia_io.c mkmedia_edit.c mkmedia_mux.c mkmedia_jni.c)
 add_dependencies(mkmedia ffmpeg)
 
 target_include_directories(mkmedia PRIVATE "${FF_PREFIX}/include")
