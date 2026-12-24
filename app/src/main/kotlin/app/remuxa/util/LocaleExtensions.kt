@@ -26,28 +26,29 @@ data class AppLocale(
  */
 fun Context.getSupportedLocales(): List<AppLocale> {
     val locales = buildList {
-        val parser = resources.getXml(R.xml.locales_config)
-        var eventType = parser.eventType
-        while (eventType != XmlPullParser.END_DOCUMENT) {
-            if (eventType == XmlPullParser.START_TAG && parser.name == "locale") {
-                for (i in 0 until parser.attributeCount) {
-                    if (parser.getAttributeName(i) == "name") {
-                        val tag = parser.getAttributeValue(i)
-                        val locale = Locale.forLanguageTag(tag)
-                        val nativeName = locale.capitalizedDisplayName(locale)
-                        val currentLocale = resources.configuration.locales[0] ?: Locale.getDefault()
-                        val localizedName = locale.capitalizedDisplayName(currentLocale)
-                        add(
-                            AppLocale(
-                                tag = tag,
-                                displayName = nativeName,
-                                nativeDisplayName = localizedName.takeIf { it != nativeName },
-                            ),
-                        )
+        resources.getXml(R.xml.locales_config).use { parser ->
+            var eventType = parser.eventType
+            while (eventType != XmlPullParser.END_DOCUMENT) {
+                if (eventType == XmlPullParser.START_TAG && parser.name == "locale") {
+                    for (i in 0 until parser.attributeCount) {
+                        if (parser.getAttributeName(i) == "name") {
+                            val tag = parser.getAttributeValue(i)
+                            val locale = Locale.forLanguageTag(tag)
+                            val nativeName = locale.capitalizedDisplayName(locale)
+                            val currentLocale = resources.configuration.locales[0] ?: Locale.getDefault()
+                            val localizedName = locale.capitalizedDisplayName(currentLocale)
+                            add(
+                                AppLocale(
+                                    tag = tag,
+                                    displayName = nativeName,
+                                    nativeDisplayName = localizedName.takeIf { it != nativeName },
+                                ),
+                            )
+                        }
                     }
                 }
+                eventType = parser.next()
             }
-            eventType = parser.next()
         }
     }.sortedBy { it.displayName }
 
