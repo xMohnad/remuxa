@@ -223,10 +223,13 @@ class MkMediaSession private constructor(
      * Cancelling the calling coroutine aborts the write and leaves an empty output.
      */
     suspend fun write(fd: Int, onProgress: (WriteProgress) -> Unit) {
-        writeCancellable("Write cancelled", onProgress) { handle, listener ->
+        writeCancellable(
+            cancelMessage = "Write cancelled",
+            onProgress = onProgress,
+            onSuccess = { _isModified.value = false },
+        ) { handle, listener ->
             MkMediaNative.nativeWriteFd(handle, fd, listener)
         }
-        _isModified.value = false
     }
 
     /** Aborts a running write, waits for pending calls and releases the native handle. */
@@ -248,6 +251,7 @@ class MkMediaSession private constructor(
     private suspend fun writeCancellable(
         cancelMessage: String,
         onProgress: (WriteProgress) -> Unit,
+        onSuccess: () -> Unit = {},
         writeBlock: (handle: Long, listener: MkMediaNative.ProgressListener) -> Boolean,
     ) {
         val callerContext = currentCoroutineContext()
@@ -256,7 +260,11 @@ class MkMediaSession private constructor(
             isClosing || !callerContext.isActive
         }
 
-        val isCompleted = withExclusiveHandle { handle -> writeBlock(handle, listener) }
+        val isCompleted = withExclusiveHandle { handle ->
+            val completed = writeBlock(handle, listener)
+            if (completed) onSuccess()
+            completed
+        }
         if (!isCompleted) throw CancellationException(cancelMessage)
     }
 
