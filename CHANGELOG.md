@@ -17,9 +17,16 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 - Enable right-to-left (RTL) layout support ([xMohnad](https://github.com/xMohnad)) ([#7](https://github.com/xMohnad/remuxa/pull/7))
 
+### Changed
+
+- Cap in-memory attachment size at 128 MiB ([xMohnad](https://github.com/xMohnad))
+- Switch FFmpeg license configuration to LGPL-3.0+ ([xMohnad](https://github.com/xMohnad))
+
 ### Fixed
 
 - Fix memory corruption after importing tracks or adding attachments ([xMohnad](https://github.com/xMohnad))
+- Support files larger than 2 GiB on 32-bit builds ([xMohnad](https://github.com/xMohnad))
+- Fix race conditions when opening files concurrently or resetting the modified state after saving ([xMohnad](https://github.com/xMohnad))
 
 ## [v0.0.1] - 2026-12-21
 
