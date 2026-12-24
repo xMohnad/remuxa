@@ -247,11 +247,8 @@ private fun TechnicalDetailsCard(dumpText: String, onCopied: () -> Unit) {
     val scope = rememberCoroutineScope()
     val preferences = LocalAppPreferences.current
     val defaultWrapDetails by preferences.defaultWrapDetails.state.collectAsState()
-    var appliedDefaultWrap by rememberSaveable { mutableStateOf(defaultWrapDetails) }
-    var isWrapEnabled by rememberSaveable { mutableStateOf(defaultWrapDetails) }
-    if (appliedDefaultWrap != defaultWrapDetails) {
-        appliedDefaultWrap = defaultWrapDetails
-        isWrapEnabled = defaultWrapDetails
+    var isWrapEnabled by rememberSaveable(defaultWrapDetails) {
+        mutableStateOf(defaultWrapDetails)
     }
 
     SectionCard(contentSpacing = 10.dp) {
