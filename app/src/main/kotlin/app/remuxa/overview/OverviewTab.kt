@@ -4,17 +4,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation3.runtime.result.LocalResultEventBus
 import app.remuxa.home.HomeViewModel
-import app.remuxa.home.OpenFileEvent
-import app.remuxa.home.SaveCopyEvent
 import app.remuxa.ui.navigation.LocalNavigator
 import app.remuxa.ui.navigation.SettingsRoute
 
 @Composable
-fun OverviewTab() {
+fun OverviewTab(
+    onOpenFile: () -> Unit,
+    onSaveCopy: () -> Unit,
+) {
     val viewModel = viewModel<HomeViewModel>()
-    val resultEventBus = LocalResultEventBus.current
     val navigator = LocalNavigator.current
     val media = viewModel.media.collectAsStateWithLifecycle().value ?: return
     val info by media.info.collectAsStateWithLifecycle()
@@ -33,8 +32,8 @@ fun OverviewTab() {
         isModified = isModified,
         snackbarHostState = viewModel.snackbarHostState,
         onUpdateTitle = viewModel::updateTitle,
-        onOpenFile = { resultEventBus.sendResult(OpenFileEvent) },
-        onSaveCopy = { resultEventBus.sendResult(SaveCopyEvent) },
+        onOpenFile = onOpenFile,
+        onSaveCopy = onSaveCopy,
         onOpenSettings = { navigator.push(SettingsRoute) },
         onCopied = viewModel::notifyCopied,
     )

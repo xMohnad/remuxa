@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.remuxa.R
-import app.remuxa.mkmedia.MkMediaNative
+import app.remuxa.mkmedia.MkMediaSession
 import app.remuxa.ui.components.AppBar
 import app.remuxa.ui.components.Scaffold
 import com.mikepenz.aboutlibraries.Libs
@@ -29,7 +29,7 @@ fun OpenSourceLicensesScreen(onNavigateUp: () -> Unit) {
         },
     ) { contentPadding ->
         val libraries by produceLibraries(R.raw.aboutlibraries)
-        val ffmpegVersion = remember { MkMediaNative.nativeFfmpegVersion() }
+        val ffmpegVersion = remember { MkMediaSession.ffmpegVersion() }
         val displayed = remember(libraries) { libraries?.withFfmpegVersion(ffmpegVersion) }
         LibrariesContainer(
             libraries = displayed,

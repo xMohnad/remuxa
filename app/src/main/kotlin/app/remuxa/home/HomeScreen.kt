@@ -80,10 +80,7 @@ fun HomeScreen() {
             openFileLauncher.launch(Constants.ANY_FILE_MIME_TYPES)
         }
     }
-
-    ResultEffect<OpenFileEvent> { onOpenFile() }
-
-    ResultEffect<SaveCopyEvent> { saveCopyLauncher.launch(viewModel.defaultOutputFileName()) }
+    val onSaveCopy: () -> Unit = { saveCopyLauncher.launch(viewModel.defaultOutputFileName()) }
 
     val isTablet = isTabletUi()
     val navigationSuiteType = when {
@@ -143,7 +140,10 @@ fun HomeScreen() {
                 predictivePopTransitionSpec = { predictiveBackPop() },
                 entryProvider = entryProvider {
                     entry<HomeTab.Overview> {
-                        OverviewTab()
+                        OverviewTab(
+                            onOpenFile = onOpenFile,
+                            onSaveCopy = onSaveCopy,
+                        )
                     }
 
                     entry<HomeTab.Tracks> {
@@ -221,10 +221,6 @@ private fun HomeTabNavItem(
         },
     )
 }
-
-data object OpenFileEvent
-
-data object SaveCopyEvent
 
 private const val TAB_FADE_DURATION_MS = 200
 

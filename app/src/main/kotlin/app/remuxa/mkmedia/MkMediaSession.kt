@@ -412,6 +412,8 @@ class MkMediaSession private constructor(
     )
 
     companion object {
+        fun ffmpegVersion(): String = MkMediaNative.nativeFfmpegVersion()
+
         suspend fun open(fd: Int, displayName: String): MkMediaSession {
             return withContext(Dispatchers.IO) {
                 val handle = MkMediaNative.nativeOpenFd(fd, displayName)
