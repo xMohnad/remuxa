@@ -15,6 +15,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+_Static_assert(sizeof(off_t) == 8, "64-bit off_t is required for large MKV files");
+
 #define IO_BUFFER_SIZE 32768
 /* Minimum media time between progress reports */
 #define PROGRESS_STEP_US 250000

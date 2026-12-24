@@ -139,6 +139,7 @@ add_library(mkmedia SHARED mkmedia.c mkmedia_jni.c)
 add_dependencies(mkmedia ffmpeg)
 
 target_include_directories(mkmedia PRIVATE "${FF_PREFIX}/include")
+target_compile_definitions(mkmedia PRIVATE _FILE_OFFSET_BITS=64)
 target_compile_options(mkmedia PRIVATE
   -Wall -Wextra -Wno-unused-parameter -Werror=implicit-function-declaration -fvisibility=hidden)
 set_target_properties(mkmedia PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
