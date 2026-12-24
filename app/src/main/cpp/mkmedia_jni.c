@@ -163,10 +163,26 @@ static int check_status(JNIEnv *env, int status) {
   return status;
 }
 
+/* Copies a nullable jstring to a heap UTF-8 string; throws ENOMEM on OOM */
+static bool copy_jstring_or_throw(JNIEnv *env, jstring jstr, char **out) {
+  if (!jstr) {
+    *out = NULL;
+    return true;
+  }
+  *out = jstring_to_utf8(env, jstr);
+  if (!*out) {
+    check_status(env, AVERROR(ENOMEM));
+    return false;
+  }
+  return true;
+}
+
 /* Lifecycle */
 
 JNI_RAW(jlong, nativeOpenFd, jint fd, jstring jdisplay_name) {
-  char *display_name = jstring_to_utf8(env, jdisplay_name);
+  char *display_name;
+  if (!copy_jstring_or_throw(env, jdisplay_name, &display_name))
+    return 0;
   Media *media = NULL;
   int status = media_open_fd(&media, fd, display_name);
   free(display_name);
@@ -191,7 +207,9 @@ JNI_METHOD(jstring, nativeTitle) {
 }
 
 JNI_METHOD(void, nativeSetTitle, jstring jtitle) {
-  char *title = jstring_to_utf8(env, jtitle);
+  char *title;
+  if (!copy_jstring_or_throw(env, jtitle, &title))
+    return;
   check_status(env, media_set_title(MEDIA_FROM_HANDLE(handle), title ? title : ""));
   free(title);
 }
@@ -265,13 +283,17 @@ JNI_METHOD(jstring, nativeTrackExtractExtension, jint index) {
 }
 
 JNI_METHOD(void, nativeSetTrackName, jint index, jstring jname) {
-  char *name = jstring_to_utf8(env, jname);
+  char *name;
+  if (!copy_jstring_or_throw(env, jname, &name))
+    return;
   check_status(env, media_set_track_name(MEDIA_FROM_HANDLE(handle), index, name ? name : ""));
   free(name);
 }
 
 JNI_METHOD(void, nativeSetTrackLanguage, jint index, jstring jlanguage) {
-  char *language = jstring_to_utf8(env, jlanguage);
+  char *language;
+  if (!copy_jstring_or_throw(env, jlanguage, &language))
+    return;
   check_status(env, media_set_track_language(MEDIA_FROM_HANDLE(handle), index, language ? language : ""));
   free(language);
 }
@@ -289,7 +311,9 @@ JNI_METHOD(void, nativeMoveTrack, jint from_index, jint to_index) {
 }
 
 JNI_METHOD(jint, nativeImportTracksFd, jint fd, jstring jdisplay_name) {
-  char *display_name = jstring_to_utf8(env, jdisplay_name);
+  char *display_name;
+  if (!copy_jstring_or_throw(env, jdisplay_name, &display_name))
+    return 0;
   int status = media_import_tracks_fd(MEDIA_FROM_HANDLE(handle), fd, display_name);
   free(display_name);
   return check_status(env, status);
@@ -314,7 +338,9 @@ JNI_METHOD(jstring, nativeChapterTitle, jint index) {
 }
 
 JNI_METHOD(void, nativeSetChapterTitle, jint index, jstring jtitle) {
-  char *title = jstring_to_utf8(env, jtitle);
+  char *title;
+  if (!copy_jstring_or_throw(env, jtitle, &title))
+    return;
   check_status(env, media_set_chapter_title(MEDIA_FROM_HANDLE(handle), index, title ? title : ""));
   free(title);
 }
@@ -324,7 +350,9 @@ JNI_METHOD(void, nativeSetChapterTimes, jint index, jlong start_ms, jlong end_ms
 }
 
 JNI_METHOD(jint, nativeAddChapter, jlong start_ms, jlong end_ms, jstring jtitle) {
-  char *title = jstring_to_utf8(env, jtitle);
+  char *title;
+  if (!copy_jstring_or_throw(env, jtitle, &title))
+    return 0;
   int status = media_add_chapter(MEDIA_FROM_HANDLE(handle), start_ms, end_ms, title ? title : "");
   free(title);
   return check_status(env, status);
@@ -361,20 +389,26 @@ JNI_METHOD(jboolean, nativeAttachmentExcluded, jint index) {
 }
 
 JNI_METHOD(void, nativeSetAttachmentName, jint index, jstring jname) {
-  char *name = jstring_to_utf8(env, jname);
+  char *name;
+  if (!copy_jstring_or_throw(env, jname, &name))
+    return;
   check_status(env, media_set_attachment_name(MEDIA_FROM_HANDLE(handle), index, name ? name : ""));
   free(name);
 }
 
 JNI_METHOD(void, nativeSetAttachmentMimeType, jint index, jstring jmime_type) {
-  char *mime_type = jstring_to_utf8(env, jmime_type);
+  char *mime_type;
+  if (!copy_jstring_or_throw(env, jmime_type, &mime_type))
+    return;
   check_status(env,
                media_set_attachment_mime_type(MEDIA_FROM_HANDLE(handle), index, mime_type ? mime_type : ""));
   free(mime_type);
 }
 
 JNI_METHOD(void, nativeSetAttachmentDescription, jint index, jstring jdescription) {
-  char *description = jstring_to_utf8(env, jdescription);
+  char *description;
+  if (!copy_jstring_or_throw(env, jdescription, &description))
+    return;
   check_status(env, media_set_attachment_description(MEDIA_FROM_HANDLE(handle), index,
                                                      description ? description : ""));
   free(description);
@@ -389,8 +423,14 @@ JNI_METHOD(void, nativeExtractAttachmentFd, jint index, jint fd) {
 }
 
 JNI_METHOD(jint, nativeAddAttachmentFd, jint fd, jstring jname, jstring jmime_type) {
-  char *name = jstring_to_utf8(env, jname);
-  char *mime_type = jstring_to_utf8(env, jmime_type);
+  char *name;
+  if (!copy_jstring_or_throw(env, jname, &name))
+    return 0;
+  char *mime_type;
+  if (!copy_jstring_or_throw(env, jmime_type, &mime_type)) {
+    free(name);
+    return 0;
+  }
   int status = media_add_attachment_fd(MEDIA_FROM_HANDLE(handle), fd, name, mime_type);
   free(name);
   free(mime_type);
