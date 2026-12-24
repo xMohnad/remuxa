@@ -1,0 +1,86 @@
+package app.remuxa.ui.theme.colorscheme
+
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+
+/**
+ * Colors inspired by Catppuccin Mocha / Latte (https://catppuccin.com, MIT).
+ */
+internal object CatppuccinColorScheme : BaseColorScheme() {
+    override val darkScheme = darkColorScheme(
+        primary = Color(0xFFCBA6F7),
+        onPrimary = Color(0xFF11111B),
+        primaryContainer = Color(0xFF41355C),
+        onPrimaryContainer = Color(0xFFE9D8FD),
+        secondary = Color(0xFFB4BEFE),
+        onSecondary = Color(0xFF11111B),
+        secondaryContainer = Color(0xFF313244),
+        onSecondaryContainer = Color(0xFFCBA6F7),
+        tertiary = Color(0xFFA6E3A1),
+        onTertiary = Color(0xFF11111B),
+        tertiaryContainer = Color(0xFF284231),
+        onTertiaryContainer = Color(0xFFD5F5D2),
+        error = Color(0xFFF38BA8),
+        onError = Color(0xFF11111B),
+        errorContainer = Color(0xFF5D2436),
+        onErrorContainer = Color(0xFFFFD0DC),
+        background = Color(0xFF181825),
+        onBackground = Color(0xFFCDD6F4),
+        surface = Color(0xFF181825),
+        onSurface = Color(0xFFCDD6F4),
+        surfaceVariant = Color(0xFF313244),
+        onSurfaceVariant = Color(0xFFA6ADC8),
+        outline = Color(0xFF7F849C),
+        outlineVariant = Color(0xFF45475A),
+        scrim = Color(0xFF11111B),
+        inverseSurface = Color(0xFFEFF1F5),
+        inverseOnSurface = Color(0xFF4C4F69),
+        inversePrimary = Color(0xFF8839EF),
+        surfaceDim = Color(0xFF181825),
+        surfaceBright = Color(0xFF313244),
+        surfaceContainerLowest = Color(0xFF11111B),
+        surfaceContainerLow = Color(0xFF1E1E2E),
+        surfaceContainer = Color(0xFF232336),
+        surfaceContainerHigh = Color(0xFF2B2B3F),
+        surfaceContainerHighest = Color(0xFF35354C),
+    )
+
+    override val lightScheme = lightColorScheme(
+        primary = Color(0xFF8839EF),
+        onPrimary = Color(0xFFFFFFFF),
+        primaryContainer = Color(0xFFE2D0FC),
+        onPrimaryContainer = Color(0xFF3A1078),
+        secondary = Color(0xFF7287FD),
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = Color(0xFFCCD0DA),
+        onSecondaryContainer = Color(0xFF3A1078),
+        tertiary = Color(0xFF40A02B),
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = Color(0xFFD2F0CB),
+        onTertiaryContainer = Color(0xFF1B4B10),
+        error = Color(0xFFD20F39),
+        onError = Color(0xFFFFFFFF),
+        errorContainer = Color(0xFFFFD6DF),
+        onErrorContainer = Color(0xFF5D0015),
+        background = Color(0xFFEFF1F5),
+        onBackground = Color(0xFF4C4F69),
+        surface = Color(0xFFEFF1F5),
+        onSurface = Color(0xFF4C4F69),
+        surfaceVariant = Color(0xFFCCD0DA),
+        onSurfaceVariant = Color(0xFF5C5F77),
+        outline = Color(0xFF8C8FA1),
+        outlineVariant = Color(0xFFBCC0CC),
+        scrim = Color(0xFF000000),
+        inverseSurface = Color(0xFF1E1E2E),
+        inverseOnSurface = Color(0xFFCDD6F4),
+        inversePrimary = Color(0xFFCBA6F7),
+        surfaceDim = Color(0xFFDCE0E8),
+        surfaceBright = Color(0xFFF7F8FA),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFE6E9EF),
+        surfaceContainer = Color(0xFFDCE0E8),
+        surfaceContainerHigh = Color(0xFFD4D8E2),
+        surfaceContainerHighest = Color(0xFFCCD0DA),
+    )
+}
