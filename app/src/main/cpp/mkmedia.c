@@ -1049,12 +1049,18 @@ int media_add_attachment_fd(Media *media, int fd, const char *name, const char *
   if (!mime_type || !*mime_type)
     mime_type = guess_mime_type(name);
 
-  /* Reserve storage first, then create the stream; data is owned by the stream afterwards */
-  status = GROW_ARRAY(media->attachment_streams, media->attachment_count + 1);
+  /* Prepare metadata and reserve storage before creating the stream so failure leaves no orphan stream */
+  AVDictionary *meta = NULL;
+  status = dict_set(&meta, "filename", name);
+  if (status >= 0)
+    status = dict_set(&meta, "mimetype", mime_type);
+  if (status >= 0)
+    status = GROW_ARRAY(media->attachment_streams, media->attachment_count + 1);
   if (status >= 0)
     status = GROW_ARRAY(media->stream_excluded, media->format_ctx->nb_streams + 1);
   AVStream *stream = status >= 0 ? avformat_new_stream(media->format_ctx, NULL) : NULL;
   if (!stream) {
+    av_dict_free(&meta);
     av_free(data);
     return status < 0 ? status : AVERROR(ENOMEM);
   }
@@ -1063,13 +1069,8 @@ int media_add_attachment_fd(Media *media, int fd, const char *name, const char *
   stream->codecpar->codec_id = guess_attachment_codec(mime_type);
   stream->codecpar->extradata = data;
   stream->codecpar->extradata_size = (int)size;
+  stream->metadata = meta;
   media->stream_excluded[stream->index] = false;
-
-  status = stream_meta_set(stream, "filename", name);
-  if (status >= 0)
-    status = stream_meta_set(stream, "mimetype", mime_type);
-  if (status < 0)
-    return status; /* stream stays unregistered and is ignored on write */
 
   media->attachment_streams[media->attachment_count] = stream->index;
   return media->attachment_count++;
