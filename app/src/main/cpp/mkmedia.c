@@ -338,20 +338,28 @@ static int fd_io_open(FdIo **io_out, int fd, bool is_writable) {
     free(io);
     return err;
   }
-  (void)lseek(io->fd, 0, SEEK_SET);
-  if (is_writable)
-    (void)ftruncate(io->fd, 0);
+  struct stat st;
+  bool is_seekable = fstat(io->fd, &st) == 0 && S_ISREG(st.st_mode);
+  if (is_seekable) {
+    (void)lseek(io->fd, 0, SEEK_SET);
+    if (is_writable && ftruncate(io->fd, 0) < 0) {
+      int err = AVERROR(errno);
+      fd_io_close(&io);
+      return err;
+    }
+  }
 
   unsigned char *buffer = av_malloc(IO_BUFFER_SIZE);
   if (buffer)
     io->avio =
         avio_alloc_context(buffer, IO_BUFFER_SIZE, is_writable, io, is_writable ? NULL : fd_io_read_packet,
-                           is_writable ? fd_io_write_packet : NULL, fd_io_seek);
+                           is_writable ? fd_io_write_packet : NULL, is_seekable ? fd_io_seek : NULL);
   if (!io->avio) {
     av_free(buffer);
     fd_io_close(&io);
     return AVERROR(ENOMEM);
   }
+  io->avio->seekable = is_seekable ? AVIO_SEEKABLE_NORMAL : 0;
 
   *io_out = io;
   return 0;
@@ -1526,7 +1534,7 @@ end:
   }
   if (writer.io) {
     avio_flush(writer.io->avio);
-    if (status < 0) {
+    if (status < 0 && writer.io->avio->seekable) {
       (void)lseek(writer.io->fd, 0, SEEK_SET);
       (void)ftruncate(writer.io->fd, 0);
     }
