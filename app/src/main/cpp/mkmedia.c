@@ -186,6 +186,7 @@ typedef struct {
   bool is_active;
   char *buffer;
   size_t length;
+  size_t capacity;
   int err;
 } LogCapture;
 
@@ -202,14 +203,31 @@ static void capture_append(int level, const char *fmt, va_list args) {
   if (needed < 0)
     return;
 
-  char *grown = realloc(log_capture.buffer, log_capture.length + (size_t)needed + 1);
-  if (!grown) {
+  size_t add = (size_t)needed;
+  if (add >= SIZE_MAX - log_capture.length) {
     log_capture.err = AVERROR(ENOMEM);
     return;
   }
-  log_capture.buffer = grown;
-  vsnprintf(log_capture.buffer + log_capture.length, (size_t)needed + 1, fmt, args);
-  log_capture.length += (size_t)needed;
+  size_t required = log_capture.length + add + 1;
+  if (required > log_capture.capacity) {
+    size_t new_capacity = log_capture.capacity ? log_capture.capacity : 1024;
+    while (new_capacity < required) {
+      if (new_capacity > SIZE_MAX / 2) {
+        new_capacity = required;
+        break;
+      }
+      new_capacity *= 2;
+    }
+    char *grown = realloc(log_capture.buffer, new_capacity);
+    if (!grown) {
+      log_capture.err = AVERROR(ENOMEM);
+      return;
+    }
+    log_capture.buffer = grown;
+    log_capture.capacity = new_capacity;
+  }
+  vsnprintf(log_capture.buffer + log_capture.length, add + 1, fmt, args);
+  log_capture.length += add;
 }
 
 /* Captures while media_dump runs, otherwise forwards warnings and errors to logcat */
