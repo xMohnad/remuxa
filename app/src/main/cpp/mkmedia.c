@@ -18,6 +18,8 @@
 _Static_assert(sizeof(off_t) == 8, "64-bit off_t is required for large MKV files");
 
 #define IO_BUFFER_SIZE 32768
+/* Upper bound for in-memory attachment imports to prevent OOM on Android */
+#define MAX_ATTACHMENT_SIZE (128LL * 1024 * 1024)
 /* Minimum media time between progress reports */
 #define PROGRESS_STEP_US 250000
 /* Report at least every N packets, even when timestamps do not advance */
@@ -374,7 +376,8 @@ static int read_fd_bytes(int fd, uint8_t **data_out, size_t *size_out) {
     return AVERROR(S_ISDIR(st.st_mode) ? EISDIR : EINVAL);
   if (st.st_size <= 0)
     return AVERROR_INVALIDDATA;
-  if ((uint64_t)st.st_size > (uint64_t)(INT_MAX - AV_INPUT_BUFFER_PADDING_SIZE))
+  if ((uint64_t)st.st_size > (uint64_t)MAX_ATTACHMENT_SIZE ||
+      (uint64_t)st.st_size > (uint64_t)(INT_MAX - AV_INPUT_BUFFER_PADDING_SIZE))
     return AVERROR(EFBIG);
   if (lseek(fd, 0, SEEK_SET) < 0)
     return AVERROR(errno);
