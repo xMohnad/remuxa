@@ -51,7 +51,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import app.remuxa.R
-import app.remuxa.home.BottomNavVisibilityEvent
 import app.remuxa.ui.theme.LocalIsDarkTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

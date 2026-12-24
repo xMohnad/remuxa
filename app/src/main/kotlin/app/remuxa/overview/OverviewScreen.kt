@@ -55,8 +55,8 @@ import app.remuxa.ui.components.ModifiedAppBarTitle
 import app.remuxa.ui.components.Scaffold
 import app.remuxa.ui.components.SectionCard
 import app.remuxa.ui.components.SmallIconAction
-import app.remuxa.ui.components.formatTimecode
 import app.remuxa.ui.util.plus
+import app.remuxa.util.formatTimecode
 import kotlinx.coroutines.launch
 
 @Composable

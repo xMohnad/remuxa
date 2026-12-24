@@ -23,8 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,7 +30,6 @@ import androidx.compose.ui.util.fastForEach
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntryDecorator
-import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.result.ResultEffect
 import app.remuxa.Constants
@@ -42,6 +39,7 @@ import app.remuxa.chapters.ChaptersTab
 import app.remuxa.data.preferences.LocalAppPreferences
 import app.remuxa.overview.OverviewTab
 import app.remuxa.tracks.TracksTab
+import app.remuxa.ui.components.BottomNavVisibilityEvent
 import app.remuxa.ui.components.ProgressDialog
 import app.remuxa.ui.navigation.LocalNavigator
 import app.remuxa.ui.navigation.Navigator
@@ -51,56 +49,8 @@ import app.remuxa.ui.navigation.predictiveBackPop
 import app.remuxa.ui.navigation.rememberNavigator
 import app.remuxa.ui.navigation.rememberPredictiveBackNavEntryDecorator
 import app.remuxa.util.isTabletUi
-import kotlinx.serialization.Serializable
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
-
-@Serializable
-sealed interface HomeTab : NavKey {
-
-    @Composable
-    fun options(): TabOptions
-
-    @Serializable
-    data object Overview : HomeTab {
-        @Composable
-        override fun options(): TabOptions =
-            TabOptions(
-                title = stringResource(R.string.tab_overview),
-                icon = painterResource(R.drawable.ic_info),
-            )
-    }
-
-    @Serializable
-    data object Tracks : HomeTab {
-        @Composable
-        override fun options(): TabOptions =
-            TabOptions(
-                title = stringResource(R.string.tab_tracks),
-                icon = painterResource(R.drawable.ic_tracks),
-            )
-    }
-
-    @Serializable
-    data object Attachments : HomeTab {
-        @Composable
-        override fun options(): TabOptions =
-            TabOptions(
-                title = stringResource(R.string.tab_attachments),
-                icon = painterResource(R.drawable.ic_attachment),
-            )
-    }
-
-    @Serializable
-    data object Chapters : HomeTab {
-        @Composable
-        override fun options(): TabOptions =
-            TabOptions(
-                title = stringResource(R.string.tab_chapters),
-                icon = painterResource(R.drawable.ic_chapters),
-            )
-    }
-}
 
 @Composable
 fun HomeScreen() {
@@ -275,13 +225,6 @@ private fun HomeTabNavItem(
 data object OpenFileEvent
 
 data object SaveCopyEvent
-
-data class BottomNavVisibilityEvent(val isVisible: Boolean)
-
-data class TabOptions(
-    val title: String,
-    val icon: Painter,
-)
 
 private const val TAB_FADE_DURATION_MS = 200
 

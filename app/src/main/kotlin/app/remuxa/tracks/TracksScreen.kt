@@ -43,10 +43,7 @@ import app.remuxa.ui.components.editBottomAction
 import app.remuxa.ui.components.editSwipeAction
 import app.remuxa.ui.components.excludeSwipeAction
 import app.remuxa.ui.components.extractBottomAction
-import app.remuxa.ui.components.formatSpecs
-import app.remuxa.ui.components.iconRes
 import app.remuxa.ui.components.invertExcludeBottomAction
-import app.remuxa.ui.components.labelRes
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 

@@ -29,11 +29,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.remuxa.BuildConfig
 import app.remuxa.R
-import app.remuxa.settings.SettingsDivider
-import app.remuxa.settings.SettingsNavigationRow
-import app.remuxa.settings.SettingsValueRow
 import app.remuxa.ui.components.AppBar
 import app.remuxa.ui.components.Scaffold
+import app.remuxa.ui.components.SettingsDivider
+import app.remuxa.ui.components.SettingsNavigationRow
+import app.remuxa.ui.components.SettingsValueRow
 import app.remuxa.ui.util.plus
 import app.remuxa.ui.util.showReplacing
 import kotlinx.coroutines.launch

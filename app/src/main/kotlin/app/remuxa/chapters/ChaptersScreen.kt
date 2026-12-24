@@ -22,8 +22,8 @@ import app.remuxa.ui.components.SwipeableMediaCard
 import app.remuxa.ui.components.cardSwipeAction
 import app.remuxa.ui.components.editBottomAction
 import app.remuxa.ui.components.editSwipeAction
-import app.remuxa.ui.components.formatTimecode
-import app.remuxa.ui.components.parseTimecode
+import app.remuxa.util.formatTimecode
+import app.remuxa.util.parseTimecode
 
 @Composable
 fun ChaptersScreen(

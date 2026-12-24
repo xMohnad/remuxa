@@ -47,6 +47,10 @@ import app.remuxa.data.preferences.TabletUiMode
 import app.remuxa.data.preferences.ThemeMode
 import app.remuxa.ui.components.AppBar
 import app.remuxa.ui.components.Scaffold
+import app.remuxa.ui.components.SettingsDivider
+import app.remuxa.ui.components.SettingsIconBadge
+import app.remuxa.ui.components.SettingsNavigationRow
+import app.remuxa.ui.components.SettingsValueRow
 import app.remuxa.ui.theme.LocalIsDarkTheme
 import app.remuxa.ui.util.plus
 import app.remuxa.util.getCurrentAppLocaleTag
