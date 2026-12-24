@@ -44,10 +44,10 @@ fun AttachmentsTab() {
         snackbarHostState = viewModel.snackbarHostState,
         onAddAttachment = { addAttachmentLauncher.launch(Constants.ANY_FILE_MIME_TYPES) },
         onExtractAttachment = { index ->
+            val attachment = attachments.getOrNull(index) ?: return@AttachmentsScreen
             pendingExtractIndex = index
-            val name = attachments[index].name
             extractAttachmentLauncher.launch(
-                name.sanitizeFileName().ifBlank { "attachment_${index + 1}" },
+                attachment.name.sanitizeFileName().ifBlank { "attachment_${index + 1}" },
             )
         },
         onUpdateAttachment = viewModel::updateAttachment,
