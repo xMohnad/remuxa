@@ -62,7 +62,7 @@ join_commas(FF_DEMUXERS_ARG ${FF_DEMUXERS})
 join_commas(FF_PARSERS_ARG ${FF_PARSERS})
 join_commas(FF_BSFS_ARG ${FF_BSFS})
 
-# ---- FFmpeg build (LGPL-2.1+)
+# ---- FFmpeg build (LGPL-3.0+)
 get_filename_component(NDK_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
 set(FF_CC "${NDK_BIN}/${NDK_TRIPLE}${ANDROID_PLATFORM_LEVEL}-clang")
 
@@ -107,6 +107,7 @@ ExternalProject_Add(ffmpeg
       --strip=${NDK_BIN}/llvm-strip
       --enable-static
       --disable-shared
+      --enable-version3
       --enable-pic
       --disable-autodetect
       --disable-debug

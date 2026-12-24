@@ -12,5 +12,5 @@
   "scm": {
     "url": "https://git.ffmpeg.org/ffmpeg.git"
   },
-  "licenses": ["LGPL-2.1-or-later"]
+  "licenses": ["LGPL-3.0-or-later"]
 }

@@ -12,7 +12,7 @@ _Requires Android 8.0 or higher._
 
 ## FFmpeg
 
-Remuxa builds FFmpeg statically under [LGPL-2.1+](./licenses/LGPL-2.1.txt). See [CMakeLists.txt](./app/src/main/cpp/CMakeLists.txt) for details.
+Remuxa builds FFmpeg statically under [LGPL-3.0+](./licenses/LGPL-3.0.txt) (see [GPL-3.0](./licenses/GPL-3.0.txt)). See [CMakeLists.txt](./app/src/main/cpp/CMakeLists.txt) for details.
 
 ### License
 
