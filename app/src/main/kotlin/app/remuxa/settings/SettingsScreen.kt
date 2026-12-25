@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -53,8 +52,7 @@ import app.remuxa.ui.components.SettingsNavigationRow
 import app.remuxa.ui.components.SettingsValueRow
 import app.remuxa.ui.theme.LocalIsDarkTheme
 import app.remuxa.ui.util.plus
-import app.remuxa.util.getCurrentAppLocaleTag
-import app.remuxa.util.getSupportedLocales
+import app.remuxa.util.getCurrentAppLocaleDisplayName
 import app.remuxa.util.isTabletUi
 
 private enum class SettingsCategory(
@@ -304,18 +302,11 @@ private fun DisplaySection(
     onOpenLanguage: () -> Unit,
     onClickTabletMode: () -> Unit,
 ) {
-    val context = LocalContext.current
     val preferences = LocalAppPreferences.current
     val tabletUiMode by preferences.tabletUiMode.state.collectAsState()
-    val savedLang by preferences.appLanguage.state.collectAsState()
 
-    val currentLanguageLabel = remember(context, savedLang) {
-        val activeTag = context.getCurrentAppLocaleTag(preferences)
-        context.getSupportedLocales()
-            .firstOrNull { it.tag.equals(activeTag, ignoreCase = true) }
-            ?.displayName
-            ?: context.getString(R.string.label_system_default)
-    }
+    val currentLanguageLabel = remember { getCurrentAppLocaleDisplayName() }
+        ?: stringResource(R.string.label_system_default)
 
     SettingsSection(title = stringResource(R.string.settings_category_display)) {
         SettingsNavigationRow(

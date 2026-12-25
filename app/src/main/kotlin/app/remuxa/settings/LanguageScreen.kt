@@ -1,6 +1,5 @@
 package app.remuxa.settings
 
-import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.remuxa.R
-import app.remuxa.data.preferences.LocalAppPreferences
 import app.remuxa.ui.components.AppBar
 import app.remuxa.ui.components.Scaffold
 import app.remuxa.ui.components.SettingsDivider
@@ -38,9 +36,8 @@ import app.remuxa.util.setAppLocaleTag
 @Composable
 fun LanguageScreen(onNavigateUp: () -> Unit) {
     val context = LocalContext.current
-    val preferences = LocalAppPreferences.current
     val locales = remember(context) { context.getSupportedLocales() }
-    val activeTag = remember(context) { context.getCurrentAppLocaleTag(preferences) }
+    val activeTag = remember(context) { getCurrentAppLocaleTag() }
 
     Scaffold(
         topBar = { scrollBehavior ->
@@ -64,17 +61,11 @@ fun LanguageScreen(onNavigateUp: () -> Unit) {
                 ) {
                     Column {
                         locales.forEachIndexed { index, locale ->
-                            val isSelected = locale.tag.equals(activeTag, ignoreCase = true) ||
-                                (locale.tag.isEmpty() && activeTag.isEmpty())
+                            val isSelected = locale.tag.equals(activeTag, ignoreCase = true)
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable {
-                                        val shouldRecreate = context.setAppLocaleTag(locale.tag, preferences)
-                                        if (shouldRecreate) {
-                                            (context as? Activity)?.recreate()
-                                        }
-                                    }
+                                    .clickable { setAppLocaleTag(locale.tag) }
                                     .padding(horizontal = 16.dp, vertical = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -94,7 +85,7 @@ fun LanguageScreen(onNavigateUp: () -> Unit) {
                                             MaterialTheme.colorScheme.onSurface
                                         },
                                     )
-                                    locale.nativeDisplayName?.let { localized ->
+                                    locale.localizedName?.let { localized ->
                                         Text(
                                             text = localized,
                                             style = MaterialTheme.typography.bodySmall,

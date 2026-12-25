@@ -78,11 +78,6 @@ class AppPreferences private constructor(context: Context) {
         defaultValue = false,
     )
 
-    val appLanguage: Preference<String> = stringPreference(
-        key = "app_language",
-        defaultValue = "",
-    )
-
     val tabletUiMode: Preference<TabletUiMode> = enumPreference(
         key = "tablet_ui_mode",
         defaultValue = TabletUiMode.AUTOMATIC,

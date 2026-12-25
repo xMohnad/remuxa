@@ -3,9 +3,9 @@ package app.remuxa
 import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -34,18 +34,16 @@ import app.remuxa.ui.navigation.rememberNavigator
 import app.remuxa.ui.navigation.rememberPredictiveBackNavEntryDecorator
 import app.remuxa.ui.theme.LocalIsDarkTheme
 import app.remuxa.ui.theme.setComposeContent
-import app.remuxa.util.prepareLocaleContext
 import app.remuxa.util.prepareTabletUiContext
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         val preferences = AppPreferences.getInstance(newBase)
-        val localizedContext = newBase.prepareLocaleContext(preferences)
-        super.attachBaseContext(localizedContext.prepareTabletUiContext(preferences.tabletUiMode.value))
+        super.attachBaseContext(newBase.prepareTabletUiContext(preferences.tabletUiMode.value))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

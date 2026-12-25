@@ -1,12 +1,9 @@
 package app.remuxa.util
 
-import android.app.LocaleManager
 import android.content.Context
-import android.content.res.Configuration
-import android.os.Build
-import android.os.LocaleList
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import app.remuxa.R
-import app.remuxa.data.preferences.AppPreferences
 import org.xmlpull.v1.XmlPullParser
 import java.util.Locale
 
@@ -18,14 +15,15 @@ private fun Locale.capitalizedDisplayName(inLocale: Locale): String =
 data class AppLocale(
     val tag: String,
     val displayName: String,
-    val nativeDisplayName: String?,
+    val localizedName: String?,
 )
 
 /**
  * Reads supported locales declared in `res/xml/locales_config.xml`.
  */
 fun Context.getSupportedLocales(): List<AppLocale> {
-    val locales = buildList {
+    val currentLocale = resources.configuration.locales[0] ?: Locale.getDefault()
+    return buildList {
         resources.getXml(R.xml.locales_config).use { parser ->
             var eventType = parser.eventType
             while (eventType != XmlPullParser.END_DOCUMENT) {
@@ -34,77 +32,41 @@ fun Context.getSupportedLocales(): List<AppLocale> {
                         if (parser.getAttributeName(i) == "name") {
                             val tag = parser.getAttributeValue(i)
                             val locale = Locale.forLanguageTag(tag)
-                            val nativeName = locale.capitalizedDisplayName(locale)
-                            val currentLocale = resources.configuration.locales[0] ?: Locale.getDefault()
+                            val displayName = locale.capitalizedDisplayName(locale)
                             val localizedName = locale.capitalizedDisplayName(currentLocale)
-                            add(
-                                AppLocale(
-                                    tag = tag,
-                                    displayName = nativeName,
-                                    nativeDisplayName = localizedName.takeIf { it != nativeName },
-                                ),
-                            )
+                            add(AppLocale(tag, displayName, localizedName.takeIf { it != displayName }))
                         }
                     }
                 }
                 eventType = parser.next()
             }
         }
-    }.sortedBy { it.displayName }
 
-    return listOf(
-        AppLocale(tag = "", displayName = getString(R.string.label_system_default), nativeDisplayName = null),
-    ) +
-        locales
+        sortBy { it.displayName }
+        add(0, AppLocale("", getString(R.string.label_system_default), null))
+    }
 }
 
 /**
  * Gets the currently active per-app language tag (`""` for system default).
  */
-fun Context.getCurrentAppLocaleTag(preferences: AppPreferences): String {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        val localeManager = getSystemService(LocaleManager::class.java)
-        return localeManager?.applicationLocales?.get(0)?.toLanguageTag().orEmpty()
-    }
-    return preferences.appLanguage.value
-}
+fun getCurrentAppLocaleTag(): String =
+    AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag().orEmpty()
+
+/**
+ * Gets the display name of the active per-app locale, or null when using the system default.
+ */
+fun getCurrentAppLocaleDisplayName(): String? =
+    AppCompatDelegate.getApplicationLocales().get(0)?.let { it.capitalizedDisplayName(it) }
 
 /**
  * Updates the active per-app language tag (`""` resets to system default).
- * Returns true if the caller should recreate the Activity (pre-Android 13).
  */
-fun Context.setAppLocaleTag(tag: String, preferences: AppPreferences): Boolean {
-    preferences.appLanguage.value = tag
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        val localeManager = getSystemService(LocaleManager::class.java)
-        val localeList = if (tag.isEmpty()) {
-            LocaleList.getEmptyLocaleList()
-        } else {
-            LocaleList.forLanguageTags(
-                tag,
-            )
-        }
-        localeManager?.applicationLocales = localeList
-        // Android 13+ recreates the activity automatically when application locales change
-        return false
+fun setAppLocaleTag(tag: String) {
+    val locales = if (tag.isEmpty()) {
+        LocaleListCompat.getEmptyLocaleList()
+    } else {
+        LocaleListCompat.forLanguageTags(tag)
     }
-    return true
-}
-
-/**
- * Applies the saved per-app locale on Android 8–12 (API 26–32).
- * On Android 13+, the system [LocaleManager] already handles per-app locales natively.
- */
-fun Context.prepareLocaleContext(preferences: AppPreferences): Context {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return this
-    val tag = preferences.appLanguage.value
-    if (tag.isEmpty()) return this
-
-    val locale = Locale.forLanguageTag(tag)
-    Locale.setDefault(locale)
-    val overrideConf = Configuration(resources.configuration).apply {
-        setLocale(locale)
-        setLayoutDirection(locale)
-    }
-    return createConfigurationContext(overrideConf)
+    AppCompatDelegate.setApplicationLocales(locales)
 }

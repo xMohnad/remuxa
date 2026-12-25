@@ -2,6 +2,7 @@
 aboutLibraries = "15.3.0"
 android-gradle = "9.5.3"
 kotlin-gradle = "2.5.0"
+androidx-appCompat = "1.8.0"
 androidx-core = "1.20.0"
 androidx-compose-bom = "2026.12.00"
 androidx-activity-compose = "1.13.1"
@@ -36,6 +37,7 @@ swipe = { module = "me.saket.swipe:swipe", version.ref = "swipe" }
 composeMaterialMotion = { module = "io.github.fornewid:material-motion-compose-core", version.ref = "composeMaterialMotion" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+androidx-appCompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appCompat" }
 androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
