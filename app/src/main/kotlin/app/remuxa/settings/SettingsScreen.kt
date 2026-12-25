@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -106,47 +107,52 @@ fun SettingsScreen(
         },
     ) { contentPadding ->
         if (isTablet) {
-            Row(
+            BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(contentPadding),
             ) {
-                SettingsSidebar(
-                    selectedCategory = selectedCategory,
-                    onSelectCategory = { selectedCategory = it },
-                    onOpenAbout = onOpenAbout,
-                    modifier = Modifier
-                        .width(280.dp)
-                        .fillMaxHeight(),
-                )
-                VerticalDivider(
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
-                )
-                AnimatedContent(
-                    targetState = selectedCategory,
-                    transitionSpec = { fadeIn() togetherWith fadeOut() },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    label = "settingsDetailPane",
-                ) { category ->
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
-                    ) {
-                        item {
-                            when (category) {
-                                SettingsCategory.APPEARANCE -> AppearanceSection()
-                                SettingsCategory.DISPLAY -> DisplaySection(
-                                    onOpenLanguage = onOpenLanguage,
-                                    onClickTabletMode = { showTabletModeDialog = true },
-                                )
-                                SettingsCategory.EDITOR -> EditorSection(
-                                    onClickOutputSuffix = { showOutputSuffixDialog = true },
-                                    onClickChapterDuration = { showChapterDurationDialog = true },
-                                )
-                                SettingsCategory.INTERACTION -> InteractionSection()
+                val sidebarWidth = (maxWidth / 2).coerceAtMost(280.dp)
+                val detailPadding = if (maxWidth < 600.dp) 12.dp else 24.dp
+
+                Row(modifier = Modifier.fillMaxSize()) {
+                    SettingsSidebar(
+                        selectedCategory = selectedCategory,
+                        onSelectCategory = { selectedCategory = it },
+                        onOpenAbout = onOpenAbout,
+                        modifier = Modifier
+                            .width(sidebarWidth)
+                            .fillMaxHeight(),
+                    )
+                    VerticalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                    )
+                    AnimatedContent(
+                        targetState = selectedCategory,
+                        transitionSpec = { fadeIn() togetherWith fadeOut() },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
+                        label = "settingsDetailPane",
+                    ) { category ->
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(detailPadding),
+                            verticalArrangement = Arrangement.spacedBy(20.dp),
+                        ) {
+                            item {
+                                when (category) {
+                                    SettingsCategory.APPEARANCE -> AppearanceSection()
+                                    SettingsCategory.DISPLAY -> DisplaySection(
+                                        onOpenLanguage = onOpenLanguage,
+                                        onClickTabletMode = { showTabletModeDialog = true },
+                                    )
+                                    SettingsCategory.EDITOR -> EditorSection(
+                                        onClickOutputSuffix = { showOutputSuffixDialog = true },
+                                        onClickChapterDuration = { showChapterDurationDialog = true },
+                                    )
+                                    SettingsCategory.INTERACTION -> InteractionSection()
+                                }
                             }
                         }
                     }
