@@ -27,7 +27,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.remuxa.BuildConfig
 import app.remuxa.R
 import app.remuxa.data.preferences.LocalAppPreferences
@@ -93,9 +93,9 @@ fun SettingsScreen(
     var selectedCategory by rememberSaveable { mutableStateOf(SettingsCategory.APPEARANCE) }
 
     val preferences = LocalAppPreferences.current
-    val tabletUiMode by preferences.tabletUiMode.state.collectAsState()
-    val outputFileSuffix by preferences.outputFileSuffix.state.collectAsState()
-    val chapterDurationSec by preferences.defaultChapterDurationSec.state.collectAsState()
+    val tabletUiMode by preferences.tabletUiMode.state.collectAsStateWithLifecycle()
+    val outputFileSuffix by preferences.outputFileSuffix.state.collectAsStateWithLifecycle()
+    val chapterDurationSec by preferences.defaultChapterDurationSec.state.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = { scrollBehavior ->
@@ -275,9 +275,9 @@ private fun SettingsSidebar(
 @Composable
 private fun AppearanceSection() {
     val preferences = LocalAppPreferences.current
-    val themeMode by preferences.themeMode.state.collectAsState()
-    val appTheme by preferences.appTheme.state.collectAsState()
-    val isAmoled by preferences.isAmoled.state.collectAsState()
+    val themeMode by preferences.themeMode.state.collectAsStateWithLifecycle()
+    val appTheme by preferences.appTheme.state.collectAsStateWithLifecycle()
+    val isAmoled by preferences.isAmoled.state.collectAsStateWithLifecycle()
     val isDark = LocalIsDarkTheme.current
 
     SettingsSection(title = stringResource(R.string.settings_category_appearance)) {
@@ -309,7 +309,7 @@ private fun DisplaySection(
     onClickTabletMode: () -> Unit,
 ) {
     val preferences = LocalAppPreferences.current
-    val tabletUiMode by preferences.tabletUiMode.state.collectAsState()
+    val tabletUiMode by preferences.tabletUiMode.state.collectAsStateWithLifecycle()
 
     val currentLanguageLabel = remember { getCurrentAppLocaleDisplayName() }
         ?: stringResource(R.string.label_system_default)
@@ -337,11 +337,11 @@ private fun EditorSection(
     onClickChapterDuration: () -> Unit,
 ) {
     val preferences = LocalAppPreferences.current
-    val defaultWrapDetails by preferences.defaultWrapDetails.state.collectAsState()
-    val confirmDiscard by preferences.confirmDiscardChanges.state.collectAsState()
-    val outputSuffix by preferences.outputFileSuffix.state.collectAsState()
-    val chapterDurationSec by preferences.defaultChapterDurationSec.state.collectAsState()
-    val useFilenameAsTrackName by preferences.useFilenameAsTrackName.state.collectAsState()
+    val defaultWrapDetails by preferences.defaultWrapDetails.state.collectAsStateWithLifecycle()
+    val confirmDiscard by preferences.confirmDiscardChanges.state.collectAsStateWithLifecycle()
+    val outputSuffix by preferences.outputFileSuffix.state.collectAsStateWithLifecycle()
+    val chapterDurationSec by preferences.defaultChapterDurationSec.state.collectAsStateWithLifecycle()
+    val useFilenameAsTrackName by preferences.useFilenameAsTrackName.state.collectAsStateWithLifecycle()
 
     SettingsSection(title = stringResource(R.string.settings_category_editor)) {
         SettingsSwitchRow(
@@ -384,7 +384,7 @@ private fun EditorSection(
 @Composable
 private fun InteractionSection() {
     val preferences = LocalAppPreferences.current
-    val hapticFeedback by preferences.hapticFeedback.state.collectAsState()
+    val hapticFeedback by preferences.hapticFeedback.state.collectAsStateWithLifecycle()
 
     SettingsSection(title = stringResource(R.string.settings_category_interaction)) {
         SettingsSwitchRow(

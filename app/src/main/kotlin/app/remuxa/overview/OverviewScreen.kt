@@ -24,7 +24,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,6 +42,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.remuxa.R
 import app.remuxa.data.preferences.LocalAppPreferences
 import app.remuxa.mkmedia.MediaInfo
@@ -246,7 +246,7 @@ private fun TechnicalDetailsCard(dumpText: String, onCopied: () -> Unit) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val preferences = LocalAppPreferences.current
-    val defaultWrapDetails by preferences.defaultWrapDetails.state.collectAsState()
+    val defaultWrapDetails by preferences.defaultWrapDetails.state.collectAsStateWithLifecycle()
     var isWrapEnabled by rememberSaveable(defaultWrapDetails) {
         mutableStateOf(defaultWrapDetails)
     }

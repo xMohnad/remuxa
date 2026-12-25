@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionContext
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -20,6 +19,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.remuxa.data.preferences.AppPreferences
 import app.remuxa.data.preferences.AppTheme
 import app.remuxa.data.preferences.LocalAppPreferences
@@ -45,10 +45,10 @@ inline fun ComponentActivity.setComposeContent(
     crossinline content: @Composable () -> Unit,
 ) {
     setContent(parent) {
-        val themeMode by preferences.themeMode.state.collectAsState()
-        val appTheme by preferences.appTheme.state.collectAsState()
-        val isAmoled by preferences.isAmoled.state.collectAsState()
-        val hapticEnabled by preferences.hapticFeedback.state.collectAsState()
+        val themeMode by preferences.themeMode.state.collectAsStateWithLifecycle()
+        val appTheme by preferences.appTheme.state.collectAsStateWithLifecycle()
+        val isAmoled by preferences.isAmoled.state.collectAsStateWithLifecycle()
+        val hapticEnabled by preferences.hapticFeedback.state.collectAsStateWithLifecycle()
 
         val systemDark = isSystemInDarkTheme()
         val isDark = when (themeMode) {
