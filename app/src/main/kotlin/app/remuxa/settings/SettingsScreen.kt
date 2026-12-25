@@ -51,9 +51,9 @@ import app.remuxa.ui.components.SettingsIconBadge
 import app.remuxa.ui.components.SettingsNavigationRow
 import app.remuxa.ui.components.SettingsValueRow
 import app.remuxa.ui.theme.LocalIsDarkTheme
+import app.remuxa.ui.util.isTabletUi
 import app.remuxa.ui.util.plus
 import app.remuxa.util.getCurrentAppLocaleDisplayName
-import app.remuxa.util.isTabletUi
 
 private enum class SettingsCategory(
     @get:StringRes val titleRes: Int,

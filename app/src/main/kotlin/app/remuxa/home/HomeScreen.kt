@@ -48,7 +48,7 @@ import app.remuxa.ui.navigation.SettingsRoute
 import app.remuxa.ui.navigation.predictiveBackPop
 import app.remuxa.ui.navigation.rememberNavigator
 import app.remuxa.ui.navigation.rememberPredictiveBackNavEntryDecorator
-import app.remuxa.util.isTabletUi
+import app.remuxa.ui.util.isTabletUi
 import soup.compose.material.motion.animation.materialFadeThroughIn
 import soup.compose.material.motion.animation.materialFadeThroughOut
 

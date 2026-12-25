@@ -1,6 +1,5 @@
 package app.remuxa
 
-import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
@@ -11,7 +10,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.luminance
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.LocalResultEventBus
@@ -34,17 +32,8 @@ import app.remuxa.ui.navigation.rememberNavigator
 import app.remuxa.ui.navigation.rememberPredictiveBackNavEntryDecorator
 import app.remuxa.ui.theme.LocalIsDarkTheme
 import app.remuxa.ui.theme.setComposeContent
-import app.remuxa.util.prepareTabletUiContext
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
 
 class MainActivity : AppCompatActivity() {
-
-    override fun attachBaseContext(newBase: Context) {
-        val preferences = AppPreferences.getInstance(newBase)
-        super.attachBaseContext(newBase.prepareTabletUiContext(preferences.tabletUiMode.value))
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,10 +45,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         val preferences = AppPreferences.getInstance(this)
-        preferences.tabletUiMode.state
-            .drop(1)
-            .onEach { recreate() }
-            .launchIn(lifecycleScope)
 
         setComposeContent(preferences) {
             val isDarkTheme = LocalIsDarkTheme.current
